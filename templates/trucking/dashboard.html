@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Truck Dashboard</title></head>
+<body>
+<h1>Truck Information</h1>
+<table border="1">
+    <tr><th>Truck Number</th><th>Status</th><th>Driver</th><th>Action</th></tr>
+    {% for truck in trucks %}
+    <tr>
+        <td>{{ truck.truck_number }}</td>
+        <td>{{ truck.status }}</td>
+        <td>{{ truck.driver_name }}</td>
+        <td><a href="{% url 'truck_detail' truck.pk %}">View Details</a></td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

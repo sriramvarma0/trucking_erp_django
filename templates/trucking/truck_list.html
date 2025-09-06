@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Truck Management</h2>
+<a href="{% url 'truck_add' %}">Add New Truck</a>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Company</th>
+        <th>Registration No.</th>
+        <th>Chassis No.</th>
+        <th>Status</th>
+        <th>Driver</th>
+        <th>Actions</th>
+    </tr>
+    {% for truck in trucks %}
+    <tr>
+        <td>{{ truck.truck_id }}</td>
+        <td>{{ truck.name }}</td>
+        <td>{{ truck.company_name }}</td>
+        <td>{{ truck.registration_number }}</td>
+        <td>{{ truck.chassis_number }}</td>
+        <td>{{ truck.status }}</td>
+        <td>{{ truck.assigned_driver }}</td>
+        <td>
+            <a href="{% url 'truck_edit' truck.pk %}">Edit</a> |
+            <a href="{% url 'truck_delete' truck.pk %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

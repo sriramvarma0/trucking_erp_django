@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Truck Details</h2>
+  <p><strong>Number Plate:</strong> {{ truck.number_plate }}</p>
+  <p><strong>Model:</strong> {{ truck.model }}</p>
+  <p><strong>Status:</strong> {{ truck.status }}</p>
+  <p><strong>Driver:</strong> {{ truck.driver_name }}</p>
+  <p><strong>Capacity:</strong> {{ truck.capacity }} tons</p>
+  <a href="{% url 'truck_list' %}">Back to List</a>
+{% endblock %}
